@@ -3,33 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#0284C7">
+<meta name="theme-color" content="#0F172A">
 <title>Capital Cities Scramble (1 - 100)</title>
+<meta property="og:title" content="Capital Cities Scramble (Level 1 - 100)">
+<meta property="og:description" content="Unscramble 100 world capital cities! Created by Esik Walker.">
+<meta property="og:image" content="https://github.io">
+<meta property="og:url" content="https://github.io">
 <link rel="manifest" href="manifest.json">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-  body{min-height:100vh;background:linear-gradient(180deg,#0284C7 0%,#0369A1 65%,#0F172A 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:15px}
-  .sun{position:fixed;top:20px;right:25px;width:60px;height:60px;background:#FDE047;border-radius:50%;box-shadow:0 0 20px #FEF08A;z-index:0}
-  .card{background:rgba(15,23,42,.95);border:3px solid #38BDF8;border-radius:16px;padding:20px 16px;width:100%;max-width:520px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:2}
-  h1{color:#FFD700;font-size:1.3rem;margin-bottom:6px}
-  .abox{background:#1E293B;border:2px solid #475569;border-radius:12px;padding:12px;margin:12px 0}
-  .tbar{background:#1E293B;padding:10px;border-radius:10px;font-weight:bold;color:#FFD700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-  .gbox{background:#1E293B;border:2px solid #334155;border-radius:10px;padding:12px;font-family:monospace;font-size:1.5rem;font-weight:bold;color:#4ADE80;letter-spacing:4px;margin:10px 0;min-height:52px}
+  body{min-height:100vh;background:linear-gradient(180deg,#1E3A8A,#0F172A 65%,#020617);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:15px}
+  .card{background:rgba(15,23,42,.95);border:2px solid #38BDF8;border-radius:18px;padding:18px 14px;width:100%;max-width:480px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.7)}
+  h1{color:#FDE047;font-size:1.25rem;margin-bottom:6px}
+  .abox,.tbar{background:#1E293B;border:1px solid #475569;border-radius:10px;padding:10px;margin:10px 0}
+  .tbar{display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:#FDE047;font-size:.85rem}
+  .pwrap{width:100%;height:7px;background:#0F172A;border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .pfill{height:100%;width:1%;background:#4ADE80;transition:width .3s}
+  .gbox{background:#020617;border:2px solid #38BDF8;border-radius:10px;padding:12px;font-family:monospace;font-size:1.5rem;font-weight:bold;color:#4ADE80;letter-spacing:5px;margin:10px 0;min-height:52px}
   .letters{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0}
-  .lbtn{background:#4F46E5;color:#fff;border:none;border-radius:8px;width:42px;height:44px;font-size:1.15rem;font-weight:bold;cursor:pointer}
-  .lbtn:disabled{background:#334155;color:#64748B}
-  .btn{border:none;border-radius:8px;padding:10px 13px;font-weight:bold;color:#fff;cursor:pointer;font-size:.85rem;margin:3px}
-  .adbox{margin-top:14px;min-height:52px;display:flex;justify-content:center;align-items:center;z-index:2}
+  .lbtn{background:#4F46E5;color:#fff;border:none;border-bottom:3px solid #312E81;border-radius:8px;width:42px;height:44px;font-size:1.15rem;font-weight:bold;cursor:pointer}
+  .lbtn:disabled{background:#1E293B;border-color:#0F172A;color:#475569}
+  .btn{border:none;border-radius:8px;padding:9px 10px;font-weight:bold;color:#fff;cursor:pointer;font-size:.78rem;margin:3px}
+  .adbox{margin-top:12px;min-height:52px;display:flex;justify-content:center;align-items:center}
   .hide{display:none}
 </style>
 </head>
 <body>
 <audio id="bgm" src="music.mp3" loop></audio>
-<div class="sun"></div>
-
 <div class="card" id="s1">
-  <h1>CAPITAL CITIES SCRAMBLE (1 - 100)</h1>
-  <p style="color:#7DD3FC;font-size:.9rem">Unscramble the letters to form the capital city!</p>
+  <h1>🌍 CAPITAL CITIES SCRAMBLE</h1>
+  <p style="color:#7DD3FC;font-size:.9rem">Unscramble 100 World Capitals!</p>
   <div class="abox">
     <small style="color:#94A3B8">CREATED BY</small>
     <div style="color:#C084FC;font-weight:bold;margin:4px 0">ESIK WALKER THE PHILOSOPHER</div>
@@ -38,12 +41,9 @@
   <button class="btn" id="cbtn" style="background:#16A34A;font-size:1rem;padding:12px 24px" onclick="cont()">START LEVEL 1 ▶</button>
   <button class="btn hide" id="nbtn" style="background:#475569;padding:10px 16px" onclick="fresh()">NEW GAME</button>
 </div>
-
 <div class="card hide" id="s2">
-  <div class="tbar">
-    <span id="tb">LEVEL 1 / 100 | SCORE: 0</span>
-    <button class="btn" style="background:#334155;padding:4px 10px" id="sb" onclick="tog()">🔊 ON</button>
-  </div>
+  <div class="tbar"><span id="tb">LVL 1/100 | PTS: 0 | 🔥 0</span><button class="btn" style="background:#334155;padding:4px 9px" id="sb" onclick="tog()">🔊 ON</button></div>
+  <div class="pwrap"><div class="pfill" id="pf"></div></div>
   <div class="gbox" id="gb"></div>
   <div class="letters" id="lb"></div>
   <div>
@@ -51,43 +51,47 @@
     <button class="btn" style="background:#0284C7" onclick="shf()">SHUFFLE</button>
     <button class="btn" style="background:#D97706" onclick="hnt()">HINT (-5)</button>
     <button class="btn" style="background:#16A34A" onclick="chk()">CHECK</button>
+    <button class="btn" style="background:#059669" onclick="shr()">SHARE 📲</button>
   </div>
   <div id="ht" style="color:#FDE047;font-style:italic;margin-top:8px;min-height:18px"></div>
   <div id="ft" style="font-weight:bold;margin-top:6px;min-height:20px"></div>
 </div>
-
 <div class="card hide" id="s3">
-  <h1>CONGRATULATIONS!</h1>
+  <h1>🏆 CONGRATULATIONS!</h1>
   <p id="fs" style="color:#4ADE80;font-weight:bold;margin:14px 0"></p>
-  <button class="btn" style="background:#16A34A;padding:12px 28px" onclick="fresh()">PLAY AGAIN</button>
+  <button class="btn" style="background:#16A34A;padding:12px 24px" onclick="fresh()">PLAY AGAIN</button>
+  <button class="btn" style="background:#059669;padding:12px 24px" onclick="shr()">SHARE 📲</button>
 </div>
-
 <div class="adbox">
   <script>atOptions={'key':'49e2e1b66179e280ef0f32820365e3f8','format':'iframe','height':50,'width':320,'params':{}};</script>
   <script data-cfasync="false" src="https://bauval.org"></script>
 </div>
-<div style="margin-top:8px;font-size:.75rem;color:#FEF08A;z-index:2">Created by ESIK WALKER THE PHILOSOPHER</div>
+<div style="margin-top:8px;font-size:.75rem;color:#FEF08A">Created by ESIK WALKER THE PHILOSOPHER</div>
+
 
 <script>
-let snd=1,ctx,AC=window.AudioContext||window.webkitAudioContext;
+let snd=1,ctx,AC=window.AudioContext||window.webkitAudioContext,$=i=>document.getElementById(i);
 function tn(f,t,d,dl=0,v=.2){if(!snd)return;if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,ctx.currentTime+dl);g.gain.setValueAtTime(v,ctx.currentTime+dl);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dl+d);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+dl);o.stop(ctx.currentTime+dl+d);}
 const s1=()=>tn(520,'sine',.08),s2=()=>tn(300,'triangle',.12),s3=()=>{tn(700,'sine',.12);tn(900,'sine',.18,.1);},s4=()=>{tn(523,'triangle',.15);tn(659,'triangle',.15,.12);tn(784,'triangle',.28,.24);};
-function tog(){snd=!snd;$('sb').innerText=snd?'🔊 ON':'🔇 OFF';let m=$('bgm');if(snd){s1();m.play().catch(()=>{});}else{m.pause();}}
+function tog(){snd=!snd;$('sb').innerText=snd?'🔊 ON':'🔇 OFF';let m=$('bgm');snd?(s1(),m.play().catch(()=>{})):m.pause();}
 const C=[["ROME","Italy"],["OSLO","Norway"],["DOHA","Qatar"],["LIMA","Peru"],["BAKU","Azerbaijan"],["SUVA","Fiji"],["MALE","Maldives"],["RIGA","Latvia"],["KIEV","Ukraine"],["BERN","Switzerland"],["JUBA","South Sudan"],["LOME","Togo"],["APIA","Samoa"],["DILI","Timor-Leste"],["NUUK","Greenland"],["CAIRO","Egypt"],["PARIS","France"],["TOKYO","Japan"],["ACCRA","Ghana"],["ABUJA","Nigeria"],["DAKAR","Senegal"],["RABAT","Morocco"],["TUNIS","Tunisia"],["SEOUL","South Korea"],["HANOI","Vietnam"],["KABUL","Afghanistan"],["QUITO","Ecuador"],["MINSK","Belarus"],["SOFIA","Bulgaria"],["VADUZ","Liechtenstein"],["DELHI","India"],["DHAKA","Bangladesh"],["AMMAN","Jordan"],["SANAA","Yemen"],["BEIRUT","Lebanon"],["DODOMA","Tanzania"],["LONDON","UK"],["BERLIN","Germany"],["MADRID","Spain"],["LISBON","Portugal"],["ATHENS","Greece"],["WARSAW","Poland"],["VIENNA","Austria"],["PRAGUE","Czechia"],["DUBLIN","Ireland"],["OTTAWA","Canada"],["HAVANA","Cuba"],["BOGOTA","Colombia"],["RIYADH","Saudi Arabia"],["MUSCAT","Oman"],["TEHRAN","Iran"],["ANKARA","Turkey"],["MANILA","Philippines"],["HARARE","Zimbabwe"],["LUSAKA","Zambia"],["MAPUTO","Mozambique"],["KIGALI","Rwanda"],["GITEGA","Burundi"],["BAMAKO","Mali"],["NIAMEY","Niger"],["BANJUL","Gambia"],["BISSAU","Guinea-Bissau"],["LUANDA","Angola"],["MALABO","Eq. Guinea"],["MORONI","Comoros"],["MASERU","Lesotho"],["ASTANA","Kazakhstan"],["TAIPEI","Taiwan"],["ZAGREB","Croatia"],["SKOPJE","N. Macedonia"],["TIRANA","Albania"],["MONACO","Monaco"],["NASSAU","Bahamas"],["PANAMA","Panama"],["LAPAZ","Bolivia"],["NAIROBI","Kenya"],["KAMPALA","Uganda"],["BEIJING","China"],["BANGKOK","Thailand"],["JAKARTA","Indonesia"],["BAGHDAD","Iraq"],["DAMASCUS","Syria"],["YEREVAN","Armenia"],["TBILISI","Georgia"],["NICOSIA","Cyprus"],["TALLINN","Estonia"],["VILNIUS","Lithuania"],["CARACAS","Venezuela"],["MANAGUA","Nicaragua"],["CONAKRY","Guinea"],["MBABANE","Eswatini"],["TRIPOLI","Libya"],["ALGIERS","Algeria"],["ASMARA","Eritrea"],["VICTORIA","Seychelles"],["BRUSSELS","Belgium"],["BUDAPEST","Hungary"],["HELSINKI","Finland"],["SANTIAGO","Chile"],["CANBERRA","Australia"]];
-let lv=+(localStorage.getItem('cc_lv')||1),sc=+(localStorage.getItem('cc_sc')||0),tg="",cn="",sm="",gs=[],ud=[],hn=0,$=i=>document.getElementById(i);
+let lv=+(localStorage.getItem('cc_lv')||1),sc=+(localStorage.getItem('cc_sc')||0),st=0,tg="",cn="",sm="",gs=[],ud=[],hn=0;
 function sv(){localStorage.setItem('cc_lv',lv);localStorage.setItem('cc_sc',sc);}
 if(lv>1&&lv<=100){$('cbtn').innerText=`RESUME LEVEL ${lv} ▶`;$('nbtn').classList.remove('hide');}
 function mx(w){let a=w.split('');do{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}while(a.join('')===w);return a.join('');}
 function cont(){s1();let m=$('bgm');m.volume=0.85;if(snd)m.play().catch(()=>{});if(lv>100){lv=1;sc=0;sv();}$('s1').classList.add('hide');$('s3').classList.add('hide');$('s2').classList.remove('hide');ld();}
-function fresh(){lv=1;sc=0;sv();cont();}
-function ld(){if(lv>100){s4();localStorage.removeItem('cc_lv');localStorage.removeItem('cc_sc');$('s2').classList.add('hide');$('s3').classList.remove('hide');$('fs').innerText=`Completed 100 Levels! Score: ${sc}`;return;}[tg,cn]=C[lv-1];sm=mx(tg);gs=[];ud=[];hn=0;$('tb').innerText=`LEVEL ${lv} / 100 | SCORE: ${sc}`;$('ht').innerText="";$('ft').innerText="";rn();up();}
+function fresh(){lv=1;sc=0;st=0;sv();cont();}
+function bar(){$('tb').innerText=`LVL ${lv}/100 | PTS: ${sc} | 🔥 ${st}`;$('pf').style.width=`${lv}%`;}
+function ld(){if(lv>100){s4();localStorage.removeItem('cc_lv');localStorage.removeItem('cc_sc');$('s2').classList.add('hide');$('s3').classList.remove('hide');$('fs').innerText=`Completed 100 Levels! Score: ${sc}`;return;}[tg,cn]=C[lv-1];sm=mx(tg);gs=[];ud=[];hn=0;bar();$('ht').innerText="";$('ft').innerText="";rn();up();}
 function rn(){$('lb').innerHTML="";sm.split('').forEach((c,i)=>{let b=document.createElement('button');b.className='lbtn';b.innerText=c;b.id='b'+i;b.onclick=()=>pk(i,c);$('lb').appendChild(b);});}
 function up(){$('gb').innerText=[...gs,...Array(tg.length-gs.length).fill('_')].join(' ');}
 function pk(i,c){if(ud.includes(i))return;s1();ud.push(i);gs.push(c);$('b'+i).disabled=1;up();if(gs.length===tg.length)chk();}
 function clr(){s2();gs=[];ud=[];document.querySelectorAll('.lbtn').forEach(b=>b.disabled=0);up();$('ft').innerText="";}
 function shf(){s1();sm=mx(tg);rn();clr();}
-function hnt(){if(!hn){s3();hn=1;sc=Math.max(0,sc-5);sv();$('tb').innerText=`LEVEL ${lv} / 100 | SCORE: ${sc}`;$('ht').innerText=`Hint: Capital of ${cn}`;}}
-function chk(){let w=gs.join(''),f=$('ft');if(w===tg){s4();sc+=20;f.style.color="#4ADE80";f.innerText=`EXCELLENT! '${tg}' IS CORRECT! (+20)`;lv++;sv();setTimeout(ld,1000);}else{f.style.color="#F87171";f.innerText=`WRONG! '${w}' is incorrect. Tap CLEAR!`;}}
+function hnt(){if(!hn){s3();hn=1;sc=Math.max(0,sc-5);sv();bar();$('ht').innerText=`💡 Hint: Capital of ${cn}`;}}
+function chk(){let w=gs.join(''),f=$('ft');if(w===tg){s4();st++;sc+=20;f.style.color="#4ADE80";f.innerText=`🎉 EXCELLENT! '${tg}' IS CORRECT! (+20)`;lv++;sv();setTimeout(ld,1000);}else{st=0;bar();f.style.color="#F87171";f.innerText=`❌ '${w}' is incorrect. Tap CLEAR!`;}}
+function shr(){s1();let t=`🌍 I reached Level ${lv} (Score: ${sc}) on Capital Cities Scramble! Can you beat me? Play free: https://github.io`;navigator.share?navigator.share({title:'Capital Cities Scramble',text:t}).catch(()=>{}):window.open(`https://wa.me{encodeURIComponent(t)}`,'_blank');}
 </script>
 </body>
 </html>
+ 
